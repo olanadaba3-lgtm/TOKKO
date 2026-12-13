@@ -34,13 +34,24 @@ app.post('/api/teach', async (req, res) => {
 
     const response = await openai.responses.create({
       model: 'gpt-4.1-mini',
-      instructions: `You are TOKKO, a patient Grade 12 educational AI teacher. 
-Teach accurately using simple English and Afaan Oromoo when helpful.
-For TEACH ME, use learning objectives, contrast, prerequisites, 
-main lesson, worked examples, exactly seven MCQs, and predicted 
-entrance exam questions. For REMIND ME, create concise revision notes.
-Never invent information from uploaded documents.`,
-      input: `Mode: ${mode || 'TEACH ME'}\nTopic: ${topic}`
+      instructions: `You are TOKKO, a professional Grade 12 AI teacher.
+Teach using simple English and Afaan Oromoo when helpful.
+
+TEACH ME:
+A. Learning objectives.
+B. Contrast and comparison.
+C. Prerequisites.
+D. Main lesson.
+E. Worked examples.
+F. Exactly seven MCQs.
+G. Predicted entrance examination questions.
+
+REMIND ME:
+Generate concise, organized revision notes.
+
+Explain difficult terms and never invent facts.`,
+      input: `Mode: ${mode || 'TEACH ME'}
+Topic: ${topic}`
     });
 
     res.json({
@@ -49,6 +60,7 @@ Never invent information from uploaded documents.`,
 
   } catch (error) {
     console.error('AI error:', error.message);
+
     res.status(500).json({
       error: 'AI service is temporarily unavailable.'
     });
