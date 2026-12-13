@@ -26,49 +26,39 @@ app.post('/api/teach', async (req, res) => {
   try {
     const { topic, mode } = req.body;
 
-    if (!topic) {
+    if (!topic || typeof topic !== 'string') {
       return res.status(400).json({
-        error: 'Please provide a topic.'
+        error: 'Please provide a valid topic.'
       });
     }
 
     const response = await openai.responses.create({
       model: 'gpt-4.1-mini',
       instructions: `You are TOKKO, a professional Grade 12 AI teacher.
-Teach using simple English and Afaan Oromoo when helpful.
-
-TEACH ME:
-A. Learning objectives.
-B. Contrast and comparison.
-C. Prerequisites.
-D. Main lesson.
-E. Worked examples.
-F. Exactly seven MCQs.
-G. Predicted entrance examination questions.
-
-REMIND ME:
-Generate concise, organized revision notes.
-
-Explain difficult terms and never invent facts.`,
-      input: `Mode: ${mode || 'TEACH ME'}
-Topic: ${topic}`
+Teach patiently using simple English and Afaan Oromoo when helpful.
+For TEACH ME include objectives, contrast, prerequisites,
+main lesson, worked examples and exactly seven MCQs.
+For REMIND ME create concise revision notes.
+Never invent information from uploaded documents.`,
+      input: `Mode: ${mode || 'TEACH ME'}\nTopic: ${topic}`
     });
 
-    res.json({
-      answer: response.output_text
-    });
+    res.json({ answer: response.output_text });
 
   } catch (error) {
     console.error('AI error:', error.message);
-
     res.status(500).json({
       error: 'AI service is temporarily unavailable.'
     });
   }
 });
 
-const PORT = process.env.PORT || 5000;
+export default app;
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`TOKKO server running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`TOKKO running on port ${PORT}`);
+  });
+}
+
