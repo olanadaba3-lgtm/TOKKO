@@ -3,8 +3,13 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import OpenAI from 'openai';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 
@@ -35,22 +40,16 @@ app.post('/api/teach', async (req, res) => {
     const response = await openai.responses.create({
       model: 'gpt-4.1-mini',
       instructions: `You are TOKKO, a professional Grade 12 AI teacher.
+Teach using simple English and Afaan Oromoo when helpful.
 
-Teach patiently using simple English and Afaan Oromoo when helpful.
+TEACH ME:
+Include objectives, contrast, prerequisites, main lesson,
+worked examples and exactly seven MCQs.
 
-For TEACH ME include:
-1. Learning objectives.
-2. Contrast and comparison.
-3. Prerequisites.
-4. Main lesson.
-5. Worked examples.
-6. Exactly seven multiple-choice questions (A-D).
-7. Predicted entrance examination questions.
+REMIND ME:
+Create concise revision notes.
 
-For REMIND ME create concise revision notes.
-
-Explain difficult terms clearly.
-Never invent facts or claim to have read documents you have not received.`,
+Explain difficult terms and never invent facts.`,
       input: `Mode: ${mode || 'TEACH ME'}
 Topic: ${topic}`
     });
@@ -68,14 +67,16 @@ Topic: ${topic}`
   }
 });
 
-export default app;
+const distPath = path.join(__dirname, '../dist');
 
-if (!process.env.VERCEL) {
-  const PORT = process.env.PORT || 5000;
+app.use(express.static(distPath));
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TOKKO running on port ${PORT}`);
-  });
-}
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
+});
 
+const PORT = process.env.PORT || 5000;
 
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`TOKKO running on port ${PORT}`);
+});
