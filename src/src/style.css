@@ -1,0 +1,105 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #17243b;
+}
+
+.app {
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 85px;
+}
+
+.header {
+  background: #101c36;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 22px 22px;
+}
+
+.header h1 {
+  font-size: 28px;
+}
+
+.welcome {
+  margin: 20px;
+  padding: 25px;
+  border-radius: 18px;
+  background: #183b70;
+  color: white;
+}
+
+.welcome h1 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.subjects,
+.learning {
+  margin: 20px;
+}
+
+.subjects h2,
+.learning h2 {
+  margin-bottom: 15px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.subject-grid button {
+  background: white;
+  color: #183b70;
+  font-weight: bold;
+}
+
+.mode-button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #183b70;
+  color: white;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  background: white;
+  box-shadow: 0 -3px 12px #0001;
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: #667085;
+}
+
+.bottom-nav .active {
+  color: #1769d2;
+  font-weight: bold;
+}
