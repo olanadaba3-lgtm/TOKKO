@@ -1,0 +1,9 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#101c36"/>
+  <path d="M100 180 L256 100 L412 180 L256 260 Z" fill="#ffffff"/>
+  <path d="M150 210 V290 Q256 365 362 290 V210 L256 270 Z" fill="#168cff"/>
+  <rect x="190" y="190" width="132" height="110" rx="20" fill="#071b46" stroke="#29c5ff" stroke-width="9"/>
+  <text x="256" y="263" font-size="65" font-weight="bold" text-anchor="middle" fill="white">AI</text>
+  <text x="256" y="420" font-size="82" font-weight="bold" text-anchor="middle" fill="white">TOKKO</text>
+</svg>
