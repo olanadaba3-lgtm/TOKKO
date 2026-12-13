@@ -35,18 +35,33 @@ app.post('/api/teach', async (req, res) => {
     const response = await openai.responses.create({
       model: 'gpt-4.1-mini',
       instructions: `You are TOKKO, a professional Grade 12 AI teacher.
+
 Teach patiently using simple English and Afaan Oromoo when helpful.
-For TEACH ME include objectives, contrast, prerequisites,
-main lesson, worked examples and exactly seven MCQs.
+
+For TEACH ME include:
+1. Learning objectives.
+2. Contrast and comparison.
+3. Prerequisites.
+4. Main lesson.
+5. Worked examples.
+6. Exactly seven multiple-choice questions (A-D).
+7. Predicted entrance examination questions.
+
 For REMIND ME create concise revision notes.
-Never invent information from uploaded documents.`,
-      input: `Mode: ${mode || 'TEACH ME'}\nTopic: ${topic}`
+
+Explain difficult terms clearly.
+Never invent facts or claim to have read documents you have not received.`,
+      input: `Mode: ${mode || 'TEACH ME'}
+Topic: ${topic}`
     });
 
-    res.json({ answer: response.output_text });
+    res.json({
+      answer: response.output_text
+    });
 
   } catch (error) {
     console.error('AI error:', error.message);
+
     res.status(500).json({
       error: 'AI service is temporarily unavailable.'
     });
@@ -57,8 +72,10 @@ export default app;
 
 if (!process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
+
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`TOKKO running on port ${PORT}`);
   });
 }
+
 
